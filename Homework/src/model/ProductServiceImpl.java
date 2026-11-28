@@ -17,7 +17,7 @@ public class ProductServiceImpl implements ProductService{
                 return i;
             }
         }
-        return null;
+        throw new IllegalArgumentException("Không tìm thấy sản phẩm");
     }
 
     @Override

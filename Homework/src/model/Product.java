@@ -37,7 +37,7 @@ public abstract class Product {
 
     public void setName(String name) {
         if (name == null || name.trim().isEmpty()) {
-            System.out.println("Name không được rỗng.");
+            throw new IllegalArgumentException("Name không được rỗng.");
         } else {
             this.name = name;
         }
@@ -45,7 +45,7 @@ public abstract class Product {
 
     public void setPrice(double price) {
         if (price <= 0) {
-            System.out.println("Price phải lớn hơn 0.");
+            throw new IllegalArgumentException("Price phải lớn hơn 0.");
         } else {
             this.price = price;
         }
@@ -53,7 +53,7 @@ public abstract class Product {
 
     public void setStock(int stock) {
         if (stock < 0) {
-            System.out.println("Stock không được âm.");
+            throw new IllegalArgumentException("Stock không được âm.");
         } else {
             this.stock = stock;
         }

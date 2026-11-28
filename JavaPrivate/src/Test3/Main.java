@@ -7,5 +7,7 @@ public class Main {
         notifyUser(new EmailSender("Hoàng"), "Đơn hàng đã được tạo");
         notifyUser(new SmsSender("Việt"), "Đơn hàng đã được tạo");
         notifyUser(new AppSender("Anh"),"Đơn hàng đã được vận chuyển");
+
+
     }
 }

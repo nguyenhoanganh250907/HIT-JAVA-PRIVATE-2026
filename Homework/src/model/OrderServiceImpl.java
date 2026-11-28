@@ -21,7 +21,7 @@ public class OrderServiceImpl implements OrderService{
         }else {
             System.out.println(OSI.get(0).getCustomer());
             for (int i = 0;i < OSI.size();i++){
-                System.out.printf("%d | Id đơn hàng: %s| Id sản phẩm: %s | Sản phẩm: %s| Giá: %.2f | Số lượng: %d | Thành tiền: %.2f\n",
+                System.out.printf("%d | ID đơn hàng: %s| ID sản phẩm: %s | Sản phẩm: %s| Giá: %.2f | Số lượng: %d | Thành tiền: %.2f\n",
                         i + 1,OSI.get(i).getId(),OSI.get(i).getProduct().getId(),OSI.get(i).getProduct().getName(),OSI.get(i).getProduct().getPrice(),
                         OSI.get(i).getQuantity(),OSI.get(i).getProduct().getPrice()* OSI.get(i).getQuantity());
             }
@@ -30,18 +30,19 @@ public class OrderServiceImpl implements OrderService{
 
     @Override
     public void updateOrder(String id) {
-        System.out.print("Nhập số lượng mới: ");
-        int newQuantity = Integer.parseInt(sc.nextLine());
-        if (newQuantity <= 0) {
-            System.out.println("Số lượng cần lớn hơn 0");
-            return;
-        }
         for (int i = 0;i < OSI.size();i++){
             if (OSI.get(i).getId().equalsIgnoreCase(id)){
+                System.out.print("Nhập số lượng mới: ");
+                int newQuantity = Integer.parseInt(sc.nextLine());
+                if (newQuantity <= 0) {
+                    throw new IllegalArgumentException("Số lượng cần lớn hơn 0!");
+                }
                 OSI.get(i).setQuantity(newQuantity);
+                printOrders();
+                return;
             }
         }
-        printOrders();
+        throw new IllegalArgumentException("Không tìm thấy đơn hàng!");
     }
 
     @Override
@@ -50,8 +51,10 @@ public class OrderServiceImpl implements OrderService{
         for (int i = 0;i < OSI.size();i++) {
             if (OSI.get(i).getProduct().getId().equalsIgnoreCase(id)) {
                 OSI.remove(i);
+                return;
             }
         }
+        throw new IllegalArgumentException("Không tìm thấy đơn hàng!");
     }
 
     public List<Order> getOrder(){
